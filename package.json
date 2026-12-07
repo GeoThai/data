@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "check": "bun run scripts/check.ts",
+    "pack:sqlite": "bun run scripts/sqlite.ts",
+    "test": "bun test",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
