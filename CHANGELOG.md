@@ -1,5 +1,9 @@
 # Changelog
 
+## v2026.12.7
+
+Added geothai.xlsx and geothai.sqlite to the GitHub Release assets. Every area, name and postal code is the same as in v2026.10.23.
+
 ## v2026.10.23
 
 Only datapackage.json changed. Every area, name and postal code is the same as in the last release.

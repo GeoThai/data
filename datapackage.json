@@ -3,8 +3,8 @@
   "name": "geothai",
   "title": "GeoThai",
   "description": "Every province, district, subdistrict and postal code of Thailand, checked against official sources.",
-  "version": "2026.10.23",
-  "created": "2026-10-22T04:31:33.623Z",
+  "version": "2026.12.7",
+  "created": "2026-12-07T13:59:00.000Z",
   "homepage": "https://github.com/GeoThai/data",
   "licenses": [
     {

@@ -87,14 +87,14 @@ To read the files without a package, pin a release, so your data does not change
 
 ```js
 const url =
-  "https://cdn.jsdelivr.net/gh/GeoThai/data@v2026.10.23/json/subdistricts.json";
+  "https://cdn.jsdelivr.net/gh/GeoThai/data@v2026.12.7/json/subdistricts.json";
 const subdistricts = await (await fetch(url)).json();
 ```
 
 ```python
 import json, urllib.request
 
-url = "https://cdn.jsdelivr.net/gh/GeoThai/data@v2026.10.23/json/subdistricts.json"
+url = "https://cdn.jsdelivr.net/gh/GeoThai/data@v2026.12.7/json/subdistricts.json"
 subdistricts = json.load(urllib.request.urlopen(url))
 ```
 
@@ -144,7 +144,7 @@ You can check the work yourself:
 
 ## Versions
 
-A version is the release date in Thailand: `v2026.10.23`. A weekly rebuild makes a release only if the data changed. [`CHANGELOG.md`](./CHANGELOG.md) lists each changed area and the reason.
+A version is the release date in Thailand: `v2026.12.7`. A weekly rebuild makes a release only if the data changed. [`CHANGELOG.md`](./CHANGELOG.md) lists each changed area and the reason.
 
 The old data, v1 to v4, stays on the [`archive`](https://github.com/GeoThai/data/tree/archive) branch and the `v1` to `v4` tags. It has a different format.
 
