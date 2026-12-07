@@ -6,16 +6,23 @@
   "type": "module",
   "scripts": {
     "check": "bun run scripts/check.ts",
+    "pack": "bun run scripts/pack.ts",
     "pack:sqlite": "bun run scripts/sqlite.ts",
+    "pack:xlsx": "bun run scripts/xlsx.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/bun": "^1.4.3",
+    "read-excel-file": "^9.3.24",
     "typescript": "7.0.2"
   },
   "packageManager": "bun@1.4.2",
   "changelogithub": {
     "contributors": false
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "write-excel-file": "^4.1.7"
   }
 }
