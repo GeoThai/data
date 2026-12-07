@@ -98,7 +98,11 @@ url = "https://cdn.jsdelivr.net/gh/GeoThai/data@v2026.10.23/json/subdistricts.js
 subdistricts = json.load(urllib.request.urlopen(url))
 ```
 
-Each release also has `geothai-json.zip` and `geothai-csv.zip` to download.
+Each GitHub Release includes four downloads:
+
+- `geothai-json.zip` and `geothai-csv.zip` contain the JSON and CSV files, respectively.
+- `geothai.xlsx` has six sheets. The first, `addresses`, puts each active subdistrict on one row with its district, province and postal codes.
+- `geothai.sqlite` has an `addresses` view with the same columns and indexes for looking up postal codes, parent areas and successors.
 
 ## How it is built
 
@@ -156,12 +160,13 @@ Population files, post office lists, Thai Wikipedia and community datasets check
 
 ## Checks
 
-CI runs these on every push. Each release runs them again before it ships.
+CI runs these on every push.
 
 ```bash
 bun install
 bun run typecheck
 bun run check
+bun test
 ```
 
 `check` reads every file against [`datapackage.json`](./datapackage.json). It also makes sure that the CSV and JSON files agree, that every area has its parent, and that `tree.json` matches `subdistricts.json`.
