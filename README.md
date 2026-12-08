@@ -2,16 +2,18 @@
 
 [![CI](https://github.com/GeoThai/data/actions/workflows/ci.yml/badge.svg)](https://github.com/GeoThai/data/actions/workflows/ci.yml)
 
-Every province, district, subdistrict and postal code of Thailand, checked against official sources.
+Every province, district, subdistrict, and postal code of Thailand, on official DOPA codes.
 
-[👉 Latest changes](./CHANGELOG.md)
+ข้อมูลจังหวัด อำเภอ เขต ตำบล แขวง และรหัสไปรษณีย์ประเทศไทย อ้างอิงรหัสกรมการปกครอง (DOPA) ตรวจเทียบ 7 แหล่งข้อมูล พร้อมไฟล์ JSON, CSV (UTF-8 BOM สำหรับ Excel), Excel (`.xlsx`), และ SQLite (`.sqlite`)
+
+[👉 Website](https://geothai.fasu.dev) · [👉 Downloads](https://geothai.fasu.dev/downloads/) · [👉 HTTP API](https://geothai.fasu.dev/api/) · [👉 Latest changes](./CHANGELOG.md)
 
 ## Features
 
 - Codes, Thai names and English names from the Department of Provincial Administration (DOPA)
 - Postal codes per subdistrict. A subdistrict that spans post office zones gets more than one code
 - Every value is checked against seven sources before it ships. Each disagreement gets a decision and its evidence
-- JSON for code, CSV for spreadsheets, and one nested file for address forms
+- JSON for code, UTF-8 BOM CSV and Excel (`geothai.xlsx`) for spreadsheets, SQLite (`geothai.sqlite`) for SQL queries, and `tree.json` for address forms
 - Abolished areas in their own file, with the date they ended and the codes that took each one's place
 - A dated release for each update. A release never changes after it ships
 
@@ -70,16 +72,25 @@ An abolished area keeps its old code and lists the codes that took its place:
 
 The other 401 abolished areas have no clear successor yet, so `successors` is empty.
 
-## Packages
+## Packages and Tools
 
-The same data as a package for JavaScript and Python, with types, lookups by code and postal code, search by Thai or English name, and a match for hand-written and old names. Each data release ships as a patch version.
+Use these packages for typed DOPA lookups, Thai and English search, address forms, and name matching. Each data release ships as a patch version.
 
-| Language   | Install                     | Package                                                                                                             |
-| ---------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| JavaScript | `npm install @geothai/core` | [npm](https://www.npmjs.com/package/@geothai/core), [GeoThai/npm-packages](https://github.com/GeoThai/npm-packages) |
-| Python     | `pip install geothai`       | [PyPI](https://pypi.org/project/geothai/), [GeoThai/python-library](https://github.com/GeoThai/python-library)      |
+| Target                                  | Install                                          | Links                                                                                                                |
+| --------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| JavaScript / TypeScript                 | `npm install @geothai/core`                      | [npm](https://www.npmjs.com/package/@geothai/core), [GeoThai/npm-packages](https://github.com/GeoThai/npm-packages)  |
+| Thai address forms (JS, HTML, React 19) | `npm install @geothai/address-kit @geothai/core` | [npm](https://www.npmjs.com/package/@geothai/address-kit), [Live playground](https://geothai.fasu.dev/address-kit/)  |
+| SVG maps (JS, React, Vue, Svelte)       | `npm install @geothai/maps`                      | [npm](https://www.npmjs.com/package/@geothai/maps), [GeoThai/maps](https://github.com/GeoThai/maps)                  |
+| Python                                  | `pip install geothai`                            | [PyPI](https://pypi.org/project/geothai/), [GeoThai/python-library](https://github.com/GeoThai/python-library)       |
 
-The boundaries of every area are in [GeoThai/boundaries](https://github.com/GeoThai/boundaries), on the same codes. For maps in code, use [`@geothai/maps`](https://github.com/GeoThai/maps).
+Use `@geothai/core` in new JavaScript and TypeScript projects. The legacy `geothai` package on npm is deprecated: versions below `4.2.2` used an incompatible API, and `4.2.2` only re-exports `@geothai/core`.
+
+You can also use the data directly on [geothai.fasu.dev](https://geothai.fasu.dev):
+
+- [Downloads](https://geothai.fasu.dev/downloads/): preview columns and download CSV, JSON, Excel, SQLite, GeoJSON, TopoJSON, and Shapefile archives.
+- [Match](https://geothai.fasu.dev/match/): upload or paste a CSV of Thai area names to attach 6-digit DOPA codes in the browser.
+- [HTTP API](https://geothai.fasu.dev/api/): query static `/api/v1/` JSON endpoints with CORS and an [OpenAPI 3.1 specification](https://geothai.fasu.dev/api/v1/openapi.json).
+- [Boundaries](https://github.com/GeoThai/boundaries): download polygon shapes keyed by the same DOPA codes.
 
 ## Usage
 
